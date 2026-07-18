@@ -1,0 +1,23 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Dependencies
+node_modules/
+
+# Playwright
+playwright-report/
+test-results/
+reports/
+screenshots/
+videos/
+traces/
+
+# Environment
+.env
+
