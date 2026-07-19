@@ -4,10 +4,11 @@ export interface AccountAttributes {
 }
 
 export interface AccountResponse {
-    attributes: AccountAttributes;
     Id: string;
     Name: string;
+    Phone?: string;
+    Website?: string;
+    Description?: string;
     OwnerId: string;
     CreatedDate: string;
-    LastModifiedDate: string;
 }

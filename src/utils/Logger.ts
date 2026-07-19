@@ -8,6 +8,14 @@ export class Logger {
 
     }
 
+public static debug(message: string): void {
+
+    console.debug(
+        `[DEBUG] ${new Date().toISOString()} - ${message}`
+    );
+
+}
+
     public static warn(message: string): void {
 
         console.warn(

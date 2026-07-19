@@ -1,12 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/api-fixtures';
 import { SalesforceAuthService } from '../../api/services/SalesforceAuthService';
 import { SalesforceAccountService } from '../../api/services/SalesforceAccountService';
 import { AccountResponse } from '../../api/responses/AccountResponse';
+import { AccountFactory } from '../../factories/AccountFactory';
 import * as allure from 'allure-js-commons';
 
-test('Verify Salesforce Account CRUD Operations', async () => {
+test(
+    'Verify Salesforce Account CRUD Operations',
+    async ({ accountService }) => {
 
-     await allure.owner('Raubin Kumar');
+    await allure.owner('Raubin Kumar');
     await allure.severity('critical');
     await allure.epic('Salesforce API');
     await allure.feature('Account Management');
@@ -18,16 +21,19 @@ test('Verify Salesforce Account CRUD Operations', async () => {
     expect(auth.accessToken).toBeTruthy();
     expect(auth.instanceUrl).toBeTruthy();
 
-    const accountService = new SalesforceAccountService();
-
     let accountId: string;
     let account: AccountResponse;
     let updatedAccount: AccountResponse;
 
+    const accountData = AccountFactory.create();
+
     await test.step('Create Account', async () => {
 
         accountId = await accountService.createAccount({
-            Name: `Playwright Account ${Date.now()}`
+            Name: accountData.name,
+            Phone: accountData.phone,
+            Website: accountData.website,
+            Description: accountData.description
         });
 
         expect(accountId).toBeTruthy();
@@ -41,7 +47,10 @@ test('Verify Salesforce Account CRUD Operations', async () => {
         account = await accountService.getAccountById(accountId);
 
         expect(account.Id).toBe(accountId);
-        expect(account.Name).toContain('Playwright Account');
+        expect(account.Name).toBe(accountData.name);
+        expect(account.Phone).toBe(accountData.phone);
+        expect(account.Website).toBe(accountData.website);
+        expect(account.Description).toBe(accountData.description);
         expect(account.OwnerId).toBeTruthy();
         expect(account.CreatedDate).toBeTruthy();
 
@@ -52,8 +61,13 @@ test('Verify Salesforce Account CRUD Operations', async () => {
 
     await test.step('Update Account', async () => {
 
+        const updatedAccountData = AccountFactory.create();
+
         await accountService.updateAccount(accountId, {
-            Name: `Updated Playwright Account ${Date.now()}`
+            Name: `Updated ${updatedAccountData.name}`,
+            Phone: updatedAccountData.phone,
+            Website: updatedAccountData.website,
+            Description: updatedAccountData.description
         });
 
         console.log('✅ UPDATE completed.');
@@ -65,7 +79,8 @@ test('Verify Salesforce Account CRUD Operations', async () => {
         updatedAccount = await accountService.getAccountById(accountId);
 
         expect(updatedAccount.Id).toBe(accountId);
-        expect(updatedAccount.Name).toContain('Updated Playwright Account');
+        expect(updatedAccount.Name).toContain('Updated');
+        expect(updatedAccount.OwnerId).toBeTruthy();
 
         console.log('✅ VERIFY UPDATE completed.');
         console.log(updatedAccount);
