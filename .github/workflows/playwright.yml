@@ -26,6 +26,16 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run API tests
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          SF_LOGIN_URL: ${{ secrets.SF_LOGIN_URL }}
+          SF_USERNAME: ${{ secrets.SF_USERNAME }}
+          SF_PASSWORD: ${{ secrets.SF_PASSWORD }}
+          SF_SECURITY_TOKEN: ${{ secrets.SF_SECURITY_TOKEN }}
+          SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
+          SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
+          HEADLESS: ${{ secrets.HEADLESS }}
+          TIMEOUT: ${{ secrets.TIMEOUT }}
         run: npx playwright test --project=api
 
       - name: Upload Playwright Report
