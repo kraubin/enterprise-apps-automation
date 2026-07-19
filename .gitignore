@@ -1,23 +1,33 @@
-
-# Playwright
-node_modules/
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
-/playwright/.auth/
-
 # Dependencies
 node_modules/
-
-# Playwright
-playwright-report/
-test-results/
-reports/
-screenshots/
-videos/
-traces/
 
 # Environment
 .env
 
+# Playwright authentication
+playwright/.auth/
+
+# Playwright reports
+playwright-report/
+test-results/
+
+# Allure reports
+allure-results/
+allure-report/
+
+# Screenshots / Videos / Traces (generated during execution)
+screenshots/
+videos/
+traces/
+reports/
+
+# Coverage
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

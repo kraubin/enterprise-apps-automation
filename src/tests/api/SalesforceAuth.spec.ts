@@ -2,8 +2,15 @@ import { test, expect } from '@playwright/test';
 import { SalesforceAuthService } from '../../api/services/SalesforceAuthService';
 import { SalesforceAccountService } from '../../api/services/SalesforceAccountService';
 import { AccountResponse } from '../../api/responses/AccountResponse';
+import * as allure from 'allure-js-commons';
 
 test('Verify Salesforce Account CRUD Operations', async () => {
+
+     await allure.owner('Raubin Kumar');
+    await allure.severity('critical');
+    await allure.epic('Salesforce API');
+    await allure.feature('Account Management');
+    await allure.story('Account CRUD Operations');
 
     // Verify authentication
     const auth = await SalesforceAuthService.getAccessToken();
